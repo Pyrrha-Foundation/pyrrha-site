@@ -18,7 +18,6 @@ import {
 import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 import ForumIcon from "@mui/icons-material/Forum";
 import GitHubIcon from "@mui/icons-material/GitHub";
-import ChatIcon from "@mui/icons-material/Chat";
 import ExploreIcon from "@mui/icons-material/Explore";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
