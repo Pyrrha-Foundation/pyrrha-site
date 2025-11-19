@@ -27,8 +27,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         sx={{
           flex: 1,
           pt: 4,
-          pb: 4,
-          // ❌ remove px here – pages will handle their own padding
+          pb: 10,          // <-- IMPORTANT: space so content doesn't hide behind fixed footer
         }}
       >
         {children}

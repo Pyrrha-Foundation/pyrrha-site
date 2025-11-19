@@ -1,73 +1,113 @@
-# React + TypeScript + Vite
+# Pyrrha Site
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Pyrrha Site is the official website of the Pyrrha blockchain project — a next-generation, ASIC-resistant Proof-of-Work cryptocurrency designed for solo miners and long-term sustainability.
 
-Currently, two official plugins are available:
+This repository contains the full front-end codebase for the Pyrrha website, built using a modern, fast, and lightweight stack.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Live Website
 
-## React Compiler
+The production site is automatically deployed on Cloudflare Pages:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+https://pyrrha-site.pages.dev
 
-## Expanding the ESLint configuration
+Hosting is provided via Cloudflare’s global edge network.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React (Vite)
+- TypeScript
+- Material UI (MUI)
+- Emotion (MUI styling engine)
+- React Router
+- Cloudflare Pages for automatic deployments
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Project Structure
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+pyrrha-site/
+|
+|-- src/
+|   |-- components/        Reusable UI components
+|   |-- layout/            App layout, navbar, footer
+|   |-- pages/             Individual site pages
+|   |-- theme/             MUI theme configuration
+|   |-- main.tsx           App entrypoint
+|
+|-- public/                Static assets
+|-- package.json
+|-- tsconfig.json
+|-- vite.config.ts
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Key Features
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Fast build system powered by Vite
+- Native dark UI using MUI
+- Fully responsive layout
+- Client-side navigation using React Router v7
+- Automatic deployments on Cloudflare Pages
+- Every push to main triggers a rebuild and deploy
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Local Development
+
+Clone the repository:
+
+git clone https://github.com/Pyrrha-Foundation/pyrrha-site
+cd pyrrha-site
+
+Install dependencies:
+
+npm install
+
+Start the development server:
+
+npm run dev
+
+Local server will run at:
+http://localhost:5173
+
+## Deployment (Cloudflare Pages)
+
+The project uses Cloudflare Pages GitHub integration.
+
+Build settings:
+
+Framework preset: React (Vite)
+Build command: npm run build
+Output directory: dist
+
+Every push to the main branch triggers:
+- Install dependencies
+- TypeScript build
+- Vite build
+- Deployment to Cloudflare CDN
+
+No manual deployment is required.
+
+## Branching Strategy
+
+main        Production branch, auto-deploys
+feature/*   Feature branches, merged through Pull Requests
+dev         Optional staging branch
+
+Example:
+
+git checkout -b feature/sticky-footer
+git push -u origin feature/sticky-footer
+
+Then create a Pull Request and merge into main.
+
+## License
+
+This project is licensed under the MIT License.
+
+## Contributing
+
+Contributions are welcome.  
+Open issues or submit Pull Requests for improvements.
+
+## Related Pyrrha Repositories
+
+- Pyrrha Core (blockchain)  [planned]
+- Pyrrha Wallet              [planned]
+- Pyrrha Documentation       [planned]
+
+© Pyrrha Foundation
